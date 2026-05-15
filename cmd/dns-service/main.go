@@ -22,13 +22,12 @@ func main() {
 	errCh := make(chan error, 1)
 
 	go func() {
-		log.Println("app started on localhost:8080")
 
 		if err := app.Run(ctx); err != nil {
 			errCh <- err
 			return
 		}
-
+		log.Println("app started on localhost:8080")
 		errCh <- nil
 	}()
 
