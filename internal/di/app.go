@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"os"
 )
 
 type App struct {
@@ -18,6 +19,10 @@ type App struct {
 }
 
 func NewApp() (*App, error) {
+	resolvPath := os.Getenv("RESOLV_CONF_PATH")
+	if resolvPath == "" {
+		resolvPath = "/etc/resolv.conf"
+	}
 	repo := fileRepository.NewFileRepo("/Users/aleksandrskoblin/baba.txt")
 
 	service, err := application.NewDnsService(repo)
