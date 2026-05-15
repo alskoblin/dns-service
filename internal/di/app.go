@@ -23,7 +23,7 @@ func NewApp() (*App, error) {
 	if resolvPath == "" {
 		resolvPath = "/etc/resolv.conf"
 	}
-	repo := fileRepository.NewFileRepo("/Users/aleksandrskoblin/baba.txt")
+	repo := fileRepository.NewFileRepo(resolvPath)
 
 	service, err := application.NewDnsService(repo)
 	if err != nil {
