@@ -7,7 +7,7 @@ RUN go mod download
 
 COPY . .
 
-RUN go build -o dns-service ./cmd/
+RUN go build -o dns-service ./cmd/dns-service
 
 FROM alpine:latest
 
