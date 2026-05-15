@@ -1,0 +1,13 @@
+services:
+  dns-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dns-service
+    ports:
+      - "8080:8080"
+    environment:
+      RESOLV_CONF_PATH: /etc/resolv.conf
+    volumes:
+      - ./data/resolv.conf:/etc/resolv.conf
+    restart: unless-stopped
